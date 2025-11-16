@@ -1,0 +1,107 @@
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50),
+  email VARCHAR(100),
+  password VARCHAR(255),
+  role ENUM('admin', 'customer') NOT NULL
+);
+
+-- Menu items
+CREATE TABLE menu (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  description TEXT,
+  price DECIMAL(10, 2),
+  image VARCHAR(255)
+);
+
+-- Table bookings
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  booking_date DATE,
+  time_slot VARCHAR(50),
+  num_guests INT,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Orders
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  status ENUM('pending', 'completed') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Order items
+CREATE TABLE order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT,
+  menu_id INT,
+  quantity INT,
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  FOREIGN KEY (menu_id) REFERENCES menu(id)
+);
+ both admin & customers)
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50),
+  email VARCHAR(100),
+  password VARCHAR(255),
+  role ENUM('admin', 'customer') NOT NULL
+);
+
+-- Menu items
+CREATE TABLE menu (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  description TEXT,
+  price DECIMAL(10, 2),
+  image VARCHAR(255)
+);
+-- Menu items with prices in INR
+INSERT INTO menu (name, description, price, image) VALUES 
+('Classic Burger', 'Juicy beef patty with fresh lettuce, tomato, and special sauce', 1078, 'burger.jpg'),
+('Margherita Pizza', 'Traditional Italian pizza with fresh basil, mozzarella, and tomato sauce', 1244, 'pizza.jpg'),
+('Caesar Salad', 'Crisp romaine lettuce, parmesan cheese, croutons, and Caesar dressing', 829, 'salad.jpg'),
+('Grilled Salmon', 'Fresh Atlantic salmon with seasonal vegetables and lemon butter sauce', 2074, 'salmon.jpg'),
+('Chocolate Cake', 'Rich chocolate layer cake with chocolate ganache', 663, 'cake.jpg'),
+('Pasta Carbonara', 'Creamy pasta with pancetta, egg, and parmesan cheese', 1410, 'pasta.jpg'),
+('Chicken Wings', 'Crispy wings with choice of buffalo, BBQ, or garlic parmesan sauce', 1161, 'wings.jpg'),
+('Sushi Roll', 'California roll with crab, avocado, and cucumber', 995, 'sushi.jpg');
+-- Table bookings
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  booking_date DATE,
+  time_slot VARCHAR(50),
+  num_guests INT,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- Orders
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  status ENUM('pending', 'completed') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Order items
+CREATE TABLE order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT,
+  menu_id INT,
+  quantity INT,
+  FOREIGN KEY (order_id) REFERENCES orders(id),
+  FOREIGN KEY (menu_id) REFERENCES menu(id)
+);
+INSERT INTO menu (name, description, price, image) VALUES 
+('Classic Burger', 'Juicy beef patty with fresh lettuce, tomato, and special sauce', 12.99, 'burger.jpg'),
+('Margherita Pizza', 'Traditional Italian pizza with fresh basil, mozzarella, and tomato sauce', 14.99, 'pizza.jpg'),
+('Caesar Salad', 'Crisp romaine lettuce, parmesan cheese, croutons, and Caesar dressing', 9.99, 'salad.jpg'),
+('Grilled Salmon', 'Fresh Atlantic salmon with seasonal vegetables and lemon butter sauce', 24.99, 'salmon.jpg'),
+('Chocolate Cake', 'Rich chocolate layer cake with chocolate ganache', 7.99, 'cake.jpg'),
+('Pasta Carbonara', 'Creamy pasta with pancetta, egg, and parmesan cheese', 16.99, 'pasta.jpg'),
+('Chicken Wings', 'Crispy wings with choice of buffalo, BBQ, or garlic parmesan sauce', 13.99, 'wings.jpg'),
+('Sushi Roll', 'California roll with crab, avocado, and cucumber', 11.99, 'sushi.jpg');
